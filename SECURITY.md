@@ -19,10 +19,12 @@ Indica:
 
 ## Misure di sicurezza attive
 
-- **Content Security Policy** restrittiva via `<meta>` in `index.html`. Script e
-  asset sono `'self'`; gli unici domini esterni ammessi sono **Google Fonts**
-  (`fonts.googleapis.com` per gli stili, `fonts.gstatic.com` per i file dei font).
-- **Versioni delle dipendenze fissate** (pin esatto) in `package.json`.
+- **Content Security Policy** restrittiva via `<meta>`, iniettata nella build da
+  `vite.config.ts`. Tutte le risorse sono `'self'`: nessun dominio esterno e niente
+  `'unsafe-inline'`.
+- **Font self-hostati** (`@fontsource`): nessuna richiesta a CDN o Google Fonts.
+- **Dipendenze riproducibili**: versioni pinnate in `package.json` e
+  `package-lock.json` committato, installate con `npm ci`.
 - **Dependabot** per aggiornamenti di sicurezza su npm e GitHub Actions.
 - **CodeQL** (analisi statica `security-and-quality`) a ogni push/PR e settimanale.
 - **`npm audit`** sulle dipendenze runtime nella pipeline di deploy.
