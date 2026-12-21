@@ -1,80 +1,196 @@
 // ──────────────────────────────────────────────────────────────
 //  Tutti i contenuti del portfolio sono qui: modifica solo questo
-//  file per personalizzare testi, progetti, skill e contatti.
+//  file per personalizzare testi, progetti, interessi e link.
+//  Nei testi, una parte tra *asterischi* viene resa in corsivo
+//  serif con il colore d'accento (vedi components/Emph.tsx).
 // ──────────────────────────────────────────────────────────────
 
-// Colore accento usato ovunque (dot, link, bottoni primari, anni).
-// Alternative: #4cc9c0 (cyan), #00ADD8 (Go blue), #3ddc97 (emerald), #7c8cff (violet).
-export const ACCENT = '#c9a96a' // gold
+// Colore accento usato ovunque (link, bottoni, numeri, orbita, aurora).
+// Alternative provate nel mockup: #4fb3ff (più saturo), #8fd8ff (più chiaro), #5ad1e6 (ciano).
+export const ACCENT = '#6cc8ff' // azzurro
 
 export const profile = {
-  brand: 'omar.nespoli',
+  fullName: 'Omar Nespoli',
   github: 'https://github.com/Omar76901',
   githubLabel: 'github.com/Omar76901',
 
   // Hero
-  statusLine: 'backend developer @ Sorint.lab · based in Italy',
-  headline: 'Backend developer building reliable, secure distributed systems.',
-  intro: [
-    'Hacker by nature, developer by profession.',
-    'I design and ship services in Go, Java and Python —',
-    'from identity to object storage — and run them on Kubernetes.',
-  ],
+  statusLine: 'backend developer · Sorint.lab · Italy',
+  tagline: 'I build backend systems that are *honest* about how they fail.',
+  whoami: [
+    { k: 'role', v: 'backend developer' },
+    { k: 'stack', v: 'Go · Java/Micronaut · Python' },
+    { k: 'runs on', v: 'Kubernetes · Docker · Linux' },
+    { k: 'cares', v: 'identity · observability · security' },
+    { k: 'building', v: 'allMeteo', c: '// 12 models, 1 forecast' },
+    { k: 'off-duty', v: 'neutron stars, flight decks, vinyl' },
+  ] as { k: string; v: string; c?: string }[],
 
-  // About
-  showAvatar: true,
-  avatar: '/avatar.jpg',
-  avatarCaption: ['Omar Nespoli', '@sorintlab', 'Italy'],
-  about:
-    'Software engineer focused on backend and platform work. I care about ' +
-    'systems that are honest about their failure modes — clean APIs, observable ' +
-    'services, and infrastructure you can reason about. Keep it minimal. Keep it ' +
-    'dark. Keep it honest.',
-  stack: [
-    'Go',
-    'Python',
-    'Java',
-    'Micronaut',
-    'Docker',
-    'Kubernetes',
-    'Linux',
-    'PostgreSQL',
-    'MinIO',
-  ],
-
-  // Contact
-  ctaTitle: "Let's build something solid.",
-  ctaSubtitle:
-    'Always happy to talk distributed systems, security and open source.',
+  // Contatti (per ora solo GitHub)
+  contactTitle: "Let's build something *solid.*",
+  contactText:
+    'Always happy to talk distributed systems, identity, self-hosting, or why ' +
+    'your forecast was wrong yesterday. The best place to find me is GitHub.',
 }
 
-// Marquee animato dietro la hero (due righe in direzioni opposte).
-export const marquee = {
-  row1: 'GO · KUBERNETES · KEYCLOAK · DOCKER · POSTGRESQL · MINIO · LINUX · MICRONAUT · ',
-  row2: 'DISTRIBUTED SYSTEMS · IDENTITY · OBSERVABILITY · SECURITY · CLEAN APIS · CLOUD NATIVE · ',
+export type Fact = { b: string; small: string }
+export type LinkBtn = { label: string; href: string; primary?: boolean }
+
+// ── Progetti in evidenza ─────────────────────────────────────────
+
+export const allMeteo = {
+  title: 'allMeteo',
+  meta: '2026 · open source',
+  lede: 'One forecast you can trust, built from many.',
+  problem:
+    "Every weather app shows one model's opinion and hides how uncertain it is. " +
+    'Models disagree, especially a few days out or in the mountains.',
+  approach:
+    'Ask up to 12 models at once (ECMWF, ICON, GFS, MET Norway plus the regional ' +
+    '1–3 km model for your area), merge them with a weighted median, and *show* the ' +
+    'disagreement instead of hiding it.',
+  consensus: [
+    { model: 'ECMWF', value: '12.6°' },
+    { model: 'ICON', value: '13.0°' },
+    { model: 'GFS', value: '11.0°' },
+    { model: 'MET', value: '12.9°' },
+    { model: 'ICON-2I', value: '12.8°' },
+  ],
+  result: { value: '12.8°', spread: '±1.0°' },
+  facts: [
+    { b: '12', small: 'weather models' },
+    { b: '0', small: 'API keys, ads, trackers' },
+    { b: '3-stage', small: 'CI with secret & vuln scans' },
+    { b: 'PWA', small: 'installable, works offline' },
+  ] as Fact[],
+  tags: ['React 19', 'TypeScript', 'Vite', 'Tailwind v4', 'Recharts', 'Leaflet', 'Workbox', 'Vitest', 'Docker'],
+  image: '/allmeteo-dashboard.jpg',
+  imageAlt:
+    'allMeteo dashboard in dark theme: current conditions, next 24 hours and 48-hour ' +
+    'temperature chart with model divergence band',
+  caption: ['allmeteo · dark theme', 'PWA · offline-ready'],
+  links: [
+    { label: 'open the live app ↗', href: 'https://omar76901.github.io/all-meteo/', primary: true },
+    { label: 'source ↗', href: 'https://github.com/Omar76901/all-meteo' },
+    { label: 'how the consensus works ↗', href: 'https://github.com/Omar76901/all-meteo/blob/main/docs/consensus.md' },
+  ] as LinkBtn[],
 }
 
-export type Project = {
+export const dockerCourse = {
+  title: 'Docker, from zero to hero',
+  lede: 'A hands-on course that makes containers click for high-school students.',
+  idea:
+    'No slides full of theory: every level is something you run, break and fix. It starts ' +
+    'with a single container and ends with a CI pipeline that builds and scans images on every push.',
+  hook:
+    'Each level ends with a final mission and unlocks a badge, the intro is an interactive site ' +
+    'with quizzes, and the bonus level is a Minecraft server running in Docker, because that is ' +
+    "how you get a classroom's attention.",
+  facts: [
+    { b: '10', small: 'progressive levels' },
+    { b: '+1', small: 'Minecraft bonus' },
+    { b: '12', small: 'badges to unlock' },
+    { b: 'CC BY-NC', small: 'free to reuse' },
+  ] as Fact[],
+  tags: ['Docker', 'Compose', 'PostgreSQL', 'Flask', 'Go', 'Trivy', 'GitHub Actions'],
+  language: 'course in Italian',
+  href: 'https://github.com/Omar76901/Docker-Introduction',
+  levels: [
+    'Theory & setup',
+    'Hello, container',
+    'Ubuntu & bash',
+    'Web server',
+    'Databases',
+    'Networking',
+    'Multi-stage builds',
+    'Secrets & env',
+    'docker init',
+    'Security scan',
+    'GitHub Actions',
+  ],
+  bonus: { title: 'Bonus: Minecraft server', note: 'compose + .env' },
+}
+
+// ── Altri progetti (righe). Senza href = repo privato, niente link. ──
+
+export type WorkRow = {
   title: string
-  year: string
   description: string
-  tags: string[]
-  href: string
-  thumbCaption: string
-  // Immagine del thumbnail (in /public). Se assente, mostra il placeholder a righe.
-  thumb?: string
+  meta: string
+  href?: string
 }
 
-// Solo progetti reali. Aggiungine altri copiando il blocco.
-export const projects: Project[] = [
+export const moreWork: WorkRow[] = [
   {
-    title: 'omar76901.github.io',
-    year: '2026',
+    title: 'Homelab, as code',
     description:
-      'This very portfolio — a static SPA built with React + Vite, minimal and dark, deployed on GitHub Pages.',
-    tags: ['React', 'TypeScript', 'Vite'],
+      'Every service is a Docker Compose stack in Git, deployed GitOps-style. Recursive DNS ' +
+      'with DNSSEC, one reverse proxy as the single entry point, Prometheus and Grafana watching all of it.',
+    meta: 'write-up soon',
+  },
+  {
+    title: 'Claudio, a self-hosted AI assistant',
+    description:
+      'A personal agent living on a VM in the homelab: chat interface, long-term memory in an ' +
+      'Obsidian vault, least-privilege GitHub access that can only open PRs.',
+    meta: 'private',
+  },
+  {
+    title: 'News bot for Discord',
+    description:
+      'Python service that turns RSS feeds into Discord posts. Containerised, CI/CD on a ' +
+      'self-hosted runner with Trivy scans and Dependabot.',
+    meta: 'private',
+  },
+  {
+    title: 'This site',
+    description:
+      'Static React + Vite, strict Content Security Policy, self-hosted fonts, zero third-party ' +
+      'requests. CodeQL and Dependabot on every change.',
+    meta: 'source ↗',
     href: 'https://github.com/Omar76901/omar76901.github.io',
-    thumb: '/thumb-portfolio.svg',
-    thumbCaption: '// omar76901.github.io',
   },
 ]
+
+// ── How I work ───────────────────────────────────────────────────
+
+export const approach = {
+  intro:
+    'I like systems you can *reason about*: clean APIs, boring infrastructure, and no surprises at 3\u00a0a.m.',
+  principles: [
+    {
+      title: 'Failure modes first',
+      text:
+        'Timeouts, retries, expiring tokens, the upstream that answers 200 OK with garbage. ' +
+        'I design for those before the happy path.',
+    },
+    {
+      title: 'Observable by default',
+      text:
+        "If I can't see it, I can't fix it. Structured logs with real stack traces, metrics, " +
+        'and a request ID that follows the call end to end.',
+    },
+    {
+      title: 'Security that actually ships',
+      text:
+        'Least privilege, pinned dependencies, scanning in CI, strict CSP. Pragmatic and ' +
+        'iterative: close the gap, then the next one.',
+    },
+  ],
+}
+
+// ── Off duty ─────────────────────────────────────────────────────
+
+export const offDuty = {
+  avatar: '/avatar.jpg',
+  caption: ['Omar Nespoli', '@sorintlab · Italy'],
+  statement: 'From neutron stars to microservices, I just like understanding *how things work.*',
+  interests: [
+    { title: 'Astrophysics & nuclear physics', text: 'Neutron stars, reactor engineering, and why things go critical.' },
+    { title: 'Commercial aviation', text: 'Where automation ends and the pilot decides: FMS, autoland, the human loop.' },
+    { title: 'Photography', text: 'Sony α6700, mostly whatever the light is doing.' },
+    { title: 'Vinyl & coffee', text: 'Analog sound, good beans, slow mornings.' },
+    { title: '3D printing', text: 'An Ender 3 Pro and a growing pile of PLA prototypes.' },
+    { title: 'Gaming', text: 'A good controller is still the best way to switch off after a day of debugging.' },
+  ],
+}

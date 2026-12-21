@@ -1,24 +1,28 @@
 import type { CSSProperties } from 'react'
+import Background from './components/Background'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Work from './components/Work'
-import About from './components/About'
-import Cta from './components/Cta'
+import Approach from './components/Approach'
+import OffDuty from './components/OffDuty'
+import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { ACCENT } from './data'
 
-// Un solo valore tematizza tutto (dot, link, bottoni, anni): --accent.
-const themeStyle = { '--accent': ACCENT } as unknown as CSSProperties
+// Un solo valore tematizza tutto (bottoni, numeri, orbita, aurora): --accent.
+const themeStyle = { '--accent': ACCENT } as CSSProperties
 
 export default function App() {
   return (
     <div className="site" style={themeStyle}>
+      <Background />
       <Nav />
       <Hero />
-      <main className="container">
+      <main>
         <Work />
-        <About />
-        <Cta />
+        <Approach />
+        <OffDuty />
+        <Contact />
       </main>
       <Footer />
     </div>

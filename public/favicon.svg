@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#0c0d0f" stroke="#c9a96a" stroke-width="3" />
-  <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle"
-        font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="26"
-        font-weight="600" fill="#c9a96a">on</text>
+  <rect width="64" height="64" rx="12" fill="#07090d" />
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#6cc8ff" stroke-opacity=".35" stroke-width="2" />
+  <circle cx="32" cy="32" r="6" fill="#6cc8ff" />
+  <circle cx="32" cy="11" r="3.5" fill="#6cc8ff" />
 </svg>

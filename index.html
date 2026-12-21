@@ -5,31 +5,32 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Content Security Policy: script/asset same-origin; i font sono caricati
-         da Google Fonts (style da fonts.googleapis.com, file da fonts.gstatic.com).
-         frame-ancestors/X-Frame-Options non sono impostabili via <meta> su
-         GitHub Pages (richiedono header HTTP). -->
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"
-    />
+    <!-- CSP (iniettata in build da vite.config.ts) -->
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0c0d0f" />
+    <meta name="theme-color" content="#07090d" />
 
-    <!-- Fonts: Space Grotesk (display), IBM Plex Sans (body), IBM Plex Mono (mono) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
+    <title>Omar Nespoli — Backend Developer</title>
     <meta
       name="description"
-      content="Omar Nespoli — backend developer building reliable, secure distributed systems. Go, Java, Python, Kubernetes."
+      content="Omar Nespoli, backend developer. I build backend systems that are honest about how they fail: Go, Java, Python, Kubernetes. Creator of allMeteo."
     />
-    <title>Omar Nespoli — Backend Developer</title>
+    <link rel="canonical" href="https://omar76901.github.io/" />
+
+    <!-- Anteprima link (LinkedIn, Telegram, Discord, X...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://omar76901.github.io/" />
+    <meta property="og:site_name" content="Omar Nespoli" />
+    <meta property="og:title" content="Omar Nespoli — Backend Developer" />
+    <meta
+      property="og:description"
+      content="I build backend systems that are honest about how they fail. Go, Java, Python, Kubernetes."
+    />
+    <meta property="og:image" content="https://omar76901.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Omar Nespoli, backend developer" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <div id="root"></div>
