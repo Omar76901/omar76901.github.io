@@ -1,49 +1,161 @@
-import { projects } from '../data'
+import { allMeteo, dockerCourse, moreWork } from '../data'
+import Emph from './Emph'
+import Facts from './Facts'
+
+const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
+
+function Consensus() {
+  const rows = allMeteo.consensus
+  const pad = Math.max(...rows.map((r) => r.model.length))
+  const mid = Math.floor(rows.length / 2)
+  return (
+    <pre className="consensus" aria-label="Consensus example: five models merged with a weighted median into 12.8 degrees, ±1.0">
+      {rows.map((r, i) => {
+        const joint = i === 0 ? '─┐' : i === rows.length - 1 ? '─┘' : i === mid ? '─┼─▶' : '─┤'
+        return (
+          <span key={r.model}>
+            <span className="m">{` ${r.model.padEnd(pad, ' ')} ${r.value}`}</span>
+            {`  ${joint}`}
+            {i === mid && (
+              <>
+                {' weighted median ─▶ '}
+                <span className="o">{allMeteo.result.value}</span> <span className="r">{allMeteo.result.spread}</span>
+              </>
+            )}
+            {i === mid + 1 && (
+              <>
+                {'    '}
+                <span className="r">(regional ×2)</span>
+              </>
+            )}
+            {'\n'}
+          </span>
+        )
+      })}
+    </pre>
+  )
+}
 
 export default function Work() {
-  const count = String(projects.length).padStart(2, '0')
-
   return (
-    <section className="section" id="work">
-      <div className="section__head">
-        <h2 className="section__title">Selected work</h2>
-        <span className="section__meta">{count} — projects</span>
-      </div>
+    <section className="block" id="work">
+      <div className="wrap">
+        <div className="head">
+          <h2>Selected work</h2>
+          <span className="label">
+            <b>01</b> / work
+          </span>
+        </div>
 
-      <div className="work__grid">
-        {projects.map((p) => (
-          <a
-            key={p.title}
-            className="card"
-            href={p.href}
-            target="_blank"
-            rel="noopener"
-          >
-            <div className="card__thumb">
-              {p.thumb && (
-                <img
-                  className="card__thumb-img"
-                  src={p.thumb}
-                  alt={p.title}
-                  loading="lazy"
-                />
-              )}
-              <span className="card__thumb-cap">{p.thumbCaption}</span>
+        {/* ── allMeteo ── */}
+        <article className="feature">
+          <figure className="shot">
+            <img src={allMeteo.image} alt={allMeteo.imageAlt} width={770} height={722} loading="lazy" decoding="async" />
+            <figcaption>
+              <span>{allMeteo.caption[0]}</span>
+              <span>{allMeteo.caption[1]}</span>
+            </figcaption>
+          </figure>
+
+          <div>
+            <div className="f-title">
+              <h3>{allMeteo.title}</h3>
+              <span>{allMeteo.meta}</span>
             </div>
-            <div className="card__titlerow">
-              <span className="card__title">{p.title}</span>
-              <span className="card__year">{p.year}</span>
+            <p className="f-lede">{allMeteo.lede}</p>
+            <div className="f-body">
+              <p>
+                <strong>The problem.</strong> {allMeteo.problem}
+              </p>
+              <p>
+                <strong>The approach.</strong> <Emph text={allMeteo.approach} />
+              </p>
             </div>
-            <p className="card__desc">{p.description}</p>
-            <ul className="card__tags">
-              {p.tags.map((t) => (
-                <li key={t} className="chip chip--pill">
-                  {t}
-                </li>
+            <Consensus />
+            <Facts items={allMeteo.facts} />
+            <ul className="chips">
+              {allMeteo.tags.map((t) => (
+                <li key={t}>{t}</li>
               ))}
             </ul>
-          </a>
-        ))}
+            <div className="links">
+              {allMeteo.links.map((l) => (
+                <a key={l.href} className={l.primary ? 'btn primary' : 'btn'} href={l.href} {...ext}>
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </article>
+
+        {/* ── Corso Docker ── */}
+        <article className="feature2">
+          <div>
+            <div className="f-title">
+              <h3>{dockerCourse.title}</h3>
+            </div>
+            <p className="f-lede">{dockerCourse.lede}</p>
+            <div className="f-body">
+              <p>
+                <strong>The idea.</strong> {dockerCourse.idea}
+              </p>
+              <p>
+                <strong>The hook.</strong> {dockerCourse.hook}
+              </p>
+            </div>
+            <Facts items={dockerCourse.facts} />
+            <ul className="chips">
+              {dockerCourse.tags.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <div className="links">
+              <span className="lang">● {dockerCourse.language}</span>
+              <a className="btn" href={dockerCourse.href} {...ext}>
+                course repo ↗
+              </a>
+            </div>
+          </div>
+
+          <ol className="ladder" aria-label="Course levels">
+            {dockerCourse.levels.map((lvl, i) => (
+              <li key={lvl}>
+                <span>{String(i).padStart(2, '0')}</span>
+                <b>{lvl}</b>
+                <span className="bar" style={{ width: 8 + i * 8 }} aria-hidden="true" />
+              </li>
+            ))}
+            <li className="bonus">
+              <span aria-hidden="true">★</span>
+              <b>{dockerCourse.bonus.title}</b>
+              <em>{dockerCourse.bonus.note}</em>
+            </li>
+          </ol>
+        </article>
+
+        {/* ── Altri progetti ── */}
+        <div className="rows">
+          <p className="label">More things I've built</p>
+          {moreWork.map((w, i) => {
+            const inner = (
+              <>
+                <span className="n">{String(i + 3).padStart(2, '0')}</span>
+                <h4>{w.title}</h4>
+                <p>{w.description}</p>
+                <span className={w.href ? 'meta pub' : 'meta'}>{w.meta}</span>
+              </>
+            )
+            return w.href ? (
+              <a key={w.title} className="row" href={w.href} {...ext}>
+                {inner}
+              </a>
+            ) : (
+              <div key={w.title} className="row">
+                {inner}
+              </div>
+            )
+          })}
+        </div>
       </div>
     </section>
   )
