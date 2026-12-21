@@ -26,9 +26,10 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+          cache: npm
 
-      # Niente package-lock.json nel repo → install (non ci).
-      - run: npm install
+      # Install riproducibile dal lockfile committato (fallisce se package.json e lock divergono).
+      - run: npm ci
 
       # Audit informativo sulle dipendenze runtime (non blocca la PR).
       - name: Security audit (runtime deps)
