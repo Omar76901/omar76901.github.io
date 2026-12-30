@@ -17,8 +17,8 @@ export default function App() {
     <div className="site" style={themeStyle}>
       <Background />
       <Nav />
-      <Hero />
       <main>
+        <Hero />
         <Work />
         <Approach />
         <OffDuty />

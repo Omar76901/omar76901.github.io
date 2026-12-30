@@ -9,7 +9,7 @@ function Consensus() {
   const pad = Math.max(...rows.map((r) => r.model.length))
   const mid = Math.floor(rows.length / 2)
   return (
-    <pre className="consensus" aria-label="Consensus example: five models merged with a weighted median into 12.8 degrees, ±1.0">
+    <pre className="consensus" role="img" aria-label="Consensus example: five models merged with a weighted median into 12.8 degrees, ±1.0">
       {rows.map((r, i) => {
         const joint = i === 0 ? '─┐' : i === rows.length - 1 ? '─┘' : i === mid ? '─┼─▶' : '─┤'
         return (
@@ -140,7 +140,7 @@ export default function Work() {
             const inner = (
               <>
                 <span className="n">{String(i + 3).padStart(2, '0')}</span>
-                <h4>{w.title}</h4>
+                <h3>{w.title}</h3>
                 <p>{w.description}</p>
                 <span className={w.href ? 'meta pub' : 'meta'}>{w.meta}</span>
               </>

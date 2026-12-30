@@ -19,7 +19,7 @@ export default function Approach() {
             {approach.principles.map((p) => (
               <li key={p.title}>
                 <div>
-                  <h4>{p.title}</h4>
+                  <h3>{p.title}</h3>
                   <p>{p.text}</p>
                 </div>
               </li>
