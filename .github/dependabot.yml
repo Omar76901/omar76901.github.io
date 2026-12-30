@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # Dipendenze npm del sito
+  # npm dependencies of the site
   - package-ecosystem: npm
     directory: "/"
     schedule:
@@ -10,8 +10,8 @@ updates:
       - dependencies
     commit-message:
       prefix: "deps"
-    # Raggruppa i pacchetti interdipendenti in un'unica PR (anche i major),
-    # così non si creano conflitti di peer dependency tra PR separate.
+    # Group interdependent packages in a single PR (majors too), so that
+    # separate PRs do not run into peer dependency conflicts.
     groups:
       react:
         patterns:
@@ -23,7 +23,7 @@ updates:
         patterns:
           - vite
           - "@vitejs/*"
-      # Tutto il resto: solo minor/patch insieme.
+      # Everything else: only minor/patch together.
       others:
         patterns:
           - "*"
@@ -31,7 +31,7 @@ updates:
           - minor
           - patch
 
-  # Versioni delle GitHub Actions usate nei workflow
+  # Versions of the GitHub Actions used in the workflows
   - package-ecosystem: github-actions
     directory: "/"
     schedule:

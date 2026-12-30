@@ -2,35 +2,35 @@
 
 ## Supported Versions
 
-Questo è un sito statico personale: viene mantenuta e pubblicata solo l'ultima
-versione presente sul branch `main`.
+This is a personal static site: only the latest version on the `main` branch is
+maintained and published.
 
 ## Reporting a Vulnerability
 
-Se individui una vulnerabilità (nel sito o nella catena di dipendenze), apri una
-**Security Advisory privata** dalla tab *Security → Advisories* del repository,
-oppure una issue senza includere dettagli sensibili di exploit.
+If you find a vulnerability (in the site or in its dependency chain), open a
+**private Security Advisory** from the *Security → Advisories* tab of the repository,
+or an issue without sensitive exploit details.
 
-Indica:
+Please include:
 
-- una descrizione del problema e dell'impatto;
-- i passi per riprodurlo;
-- eventuali versioni/commit interessati.
+- a description of the problem and its impact;
+- the steps to reproduce it;
+- the affected versions/commits, if known.
 
-## Misure di sicurezza attive
+## Security measures in place
 
-- **Content Security Policy** restrittiva via `<meta>`, iniettata nella build da
-  `vite.config.ts`. Tutte le risorse sono `'self'`: nessun dominio esterno e niente
+- Strict **Content Security Policy** via `<meta>`, injected at build time by
+  `vite.config.ts`. Every resource is `'self'`: no external domains and no
   `'unsafe-inline'`.
-- **Font self-hostati** (`@fontsource`): nessuna richiesta a CDN o Google Fonts.
-- **Dipendenze riproducibili**: versioni pinnate in `package.json` e
-  `package-lock.json` committato, installate con `npm ci`.
-- **Dependabot** per aggiornamenti di sicurezza su npm e GitHub Actions.
-- **CodeQL** (analisi statica `security-and-quality`) a ogni push/PR e settimanale.
-- **`npm audit`** sulle dipendenze runtime nella pipeline di deploy.
-- **Permessi minimi** (`contents: read`) nei workflow GitHub Actions.
-- **HTTPS forzato** lato GitHub Pages.
+- **Self-hosted fonts** (`@fontsource`): no requests to CDNs or Google Fonts.
+- **Reproducible dependencies**: versions pinned in `package.json` and a committed
+  `package-lock.json`, installed with `npm ci`.
+- **Dependabot** for security updates of npm packages and GitHub Actions.
+- **CodeQL** (`security-and-quality` static analysis) on every push/PR and weekly.
+- **`npm audit`** on runtime dependencies in the deploy pipeline.
+- **Least privilege** (`contents: read`) in the GitHub Actions workflows.
+- **HTTPS enforced** by GitHub Pages.
 
-> Nota: GitHub Pages non consente di impostare header HTTP personalizzati
-> (es. `X-Frame-Options`, `Strict-Transport-Security`). Le protezioni lato
-> client sono quindi applicate tramite tag `<meta>` dove possibile.
+> Note: GitHub Pages does not allow custom HTTP headers
+> (e.g. `X-Frame-Options`, `Strict-Transport-Security`). Client-side protections
+> are therefore applied through `<meta>` tags where possible.

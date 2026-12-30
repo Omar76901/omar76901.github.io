@@ -1,13 +1,13 @@
 // ──────────────────────────────────────────────────────────────
-//  Tutti i contenuti del portfolio sono qui: modifica solo questo
-//  file per personalizzare testi, progetti, interessi e link.
-//  Nei testi, una parte tra *asterischi* viene resa in corsivo
-//  serif con il colore d'accento (vedi components/Emph.tsx).
+//  All the portfolio content lives here: edit only this file to
+//  change texts, projects, interests and links.
+//  In the texts, a part between *asterisks* is rendered in serif
+//  italics with the accent colour (see components/Emph.tsx).
 // ──────────────────────────────────────────────────────────────
 
-// Colore accento usato ovunque (link, bottoni, numeri, orbita, aurora).
-// Alternative provate nel mockup: #4fb3ff (più saturo), #8fd8ff (più chiaro), #5ad1e6 (ciano).
-export const ACCENT = '#6cc8ff' // azzurro
+// Accent colour used everywhere (links, buttons, numbers, orbit, aurora).
+// Alternatives tried in the mockup: #4fb3ff (more saturated), #8fd8ff (lighter), #5ad1e6 (cyan).
+export const ACCENT = '#6cc8ff' // sky blue
 
 export const profile = {
   fullName: 'Omar Nespoli',
@@ -26,7 +26,7 @@ export const profile = {
     { k: 'off-duty', v: 'neutron stars, flight decks, vinyl' },
   ] as { k: string; v: string; c?: string }[],
 
-  // Contatti (per ora solo GitHub)
+  // Contacts (GitHub only for now)
   contactTitle: "Let's build something *solid.*",
   contactText:
     'Always happy to talk distributed systems, identity, self-hosting, or why ' +
@@ -36,7 +36,7 @@ export const profile = {
 export type Fact = { b: string; small: string }
 export type LinkBtn = { label: string; href: string; primary?: boolean }
 
-// ── Progetti in evidenza ─────────────────────────────────────────
+// ── Featured projects ────────────────────────────────────────────
 
 export const allMeteo = {
   title: 'allMeteo',
@@ -66,8 +66,8 @@ export const allMeteo = {
   tags: ['React 19', 'TypeScript', 'Vite', 'Tailwind v4', 'Recharts', 'Leaflet', 'Workbox', 'Vitest', 'Docker'],
   image: '/allmeteo-dashboard.jpg',
   imageAlt:
-    'allMeteo dashboard in dark theme: current conditions, next 24 hours and 48-hour ' +
-    'temperature chart with model divergence band',
+    'allMeteo in dark theme: rainy night landscape with the current conditions, how much ' +
+    'the models agree, and a 48-hour chart with the range between sources',
   caption: ['allmeteo · dark theme', 'PWA · offline-ready'],
   links: [
     { label: 'open the live app ↗', href: 'https://omar76901.github.io/all-meteo/', primary: true },
@@ -111,7 +111,7 @@ export const dockerCourse = {
   bonus: { title: 'Bonus: Minecraft server', note: 'compose + .env' },
 }
 
-// ── Altri progetti (righe). Senza href = repo privato, niente link. ──
+// ── Other projects (rows). No href = private repo, no link. ──
 
 export type WorkRow = {
   title: string

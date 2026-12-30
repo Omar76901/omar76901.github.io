@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
-// Font self-hostati (niente richieste a Google): solo subset latin e pesi usati.
+// Self-hosted fonts (no requests to Google): only the latin subset and the weights in use.
 import '@fontsource/space-grotesk/latin-400.css'
 import '@fontsource/space-grotesk/latin-500.css'
 import '@fontsource/space-grotesk/latin-600.css'
