@@ -11,7 +11,7 @@
   --ink-3: #9a9fa5;
   --ink-4: #6f757b;
 
-  --accent: #6cc8ff; /* sovrascritto da App.tsx con ACCENT */
+  --accent: #6cc8ff; /* overridden by App.tsx with ACCENT */
   --accent-soft: color-mix(in oklab, var(--accent) 14%, transparent);
 
   --display: 'Space Grotesk', system-ui, sans-serif;
@@ -34,7 +34,7 @@
 
 html {
   scroll-behavior: smooth;
-  /* La nav è sticky: le ancore non devono finirci sotto. */
+  /* The nav is sticky: anchors must not end up under it. */
   scroll-padding-top: calc(var(--nav-h) + 20px);
   color-scheme: dark;
 }
@@ -832,7 +832,7 @@ a.row:hover {
   }
 }
 
-/* Chi ha chiesto meno movimento: tutto fermo, sfondo compreso. */
+/* For people who asked for less motion: everything stands still, background included. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

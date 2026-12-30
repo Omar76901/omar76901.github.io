@@ -9,7 +9,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { ACCENT } from './data'
 
-// Un solo valore tematizza tutto (bottoni, numeri, orbita, aurora): --accent.
+// A single value themes everything (buttons, numbers, orbit, aurora): --accent.
 const themeStyle = { '--accent': ACCENT } as CSSProperties
 
 export default function App() {

@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 
-// Rende le parti tra *asterischi* in corsivo serif con il colore d'accento.
+// Renders the parts between *asterisks* in serif italics with the accent colour.
 export default function Emph({ text }: { text: string }) {
   return (
     <>

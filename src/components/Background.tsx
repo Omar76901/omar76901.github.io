@@ -1,6 +1,6 @@
-// Sfondo "aurora": nebulose sfocate che si muovono lentissimamente, più grana
-// e vignettatura. Fisso, dietro a tutto, ignorato dagli screen reader.
-// Con prefers-reduced-motion resta fermo (vedi index.css).
+// "Aurora" background: blurred nebulae drifting very slowly, plus grain and
+// vignette. Fixed, behind everything, ignored by screen readers.
+// With prefers-reduced-motion it stands still (see index.css).
 export default function Background() {
   return (
     <div className="bg" aria-hidden="true">

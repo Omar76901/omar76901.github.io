@@ -88,7 +88,7 @@ export default function Work() {
           </div>
         </article>
 
-        {/* ── Corso Docker ── */}
+        {/* ── Docker course ── */}
         <article className="feature2">
           <div>
             <div className="f-title">
@@ -133,7 +133,7 @@ export default function Work() {
           </ol>
         </article>
 
-        {/* ── Altri progetti ── */}
+        {/* ── Other projects ── */}
         <div className="rows">
           <p className="label">More things I've built</p>
           {moreWork.map((w, i) => {

@@ -1,12 +1,12 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Content Security Policy, iniettata SOLO nella build di produzione:
-// in dev Vite inserisce gli stili come <style> inline e una CSP stretta
-// li bloccherebbe. Tutto è same-origin (font self-hostati, nessuna CDN),
-// quindi niente 'unsafe-inline' e nessun dominio esterno.
-// frame-ancestors / X-Frame-Options non sono impostabili via <meta>
-// su GitHub Pages (richiedono header HTTP).
+// Content Security Policy, injected ONLY in the production build:
+// in dev Vite adds styles as inline <style> and a strict CSP would
+// block them. Everything is same-origin (self-hosted fonts, no CDN),
+// so no 'unsafe-inline' and no external domains.
+// frame-ancestors / X-Frame-Options cannot be set via <meta>
+// on GitHub Pages (they need HTTP headers).
 const CSP = [
   "default-src 'self'",
   "script-src 'self'",
@@ -28,7 +28,7 @@ function cspInBuild(): Plugin {
       order: 'pre',
       handler: (html) =>
         html.replace(
-          '<!-- CSP (iniettata in build da vite.config.ts) -->',
+          '<!-- CSP (injected at build time by vite.config.ts) -->',
           `<meta http-equiv="Content-Security-Policy" content="${CSP}" />`,
         ),
     },
