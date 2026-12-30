@@ -50,7 +50,7 @@ export default function Work() {
         {/* ── allMeteo ── */}
         <article className="feature">
           <figure className="shot">
-            <img src={allMeteo.image} alt={allMeteo.imageAlt} width={770} height={722} loading="lazy" decoding="async" />
+            <img src={allMeteo.image} alt={allMeteo.imageAlt} width={1100} height={962} loading="lazy" decoding="async" />
             <figcaption>
               <span>{allMeteo.caption[0]}</span>
               <span>{allMeteo.caption[1]}</span>

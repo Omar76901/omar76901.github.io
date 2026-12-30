@@ -66,8 +66,8 @@ export const allMeteo = {
   tags: ['React 19', 'TypeScript', 'Vite', 'Tailwind v4', 'Recharts', 'Leaflet', 'Workbox', 'Vitest', 'Docker'],
   image: '/allmeteo-dashboard.jpg',
   imageAlt:
-    'allMeteo dashboard in dark theme: current conditions, next 24 hours and 48-hour ' +
-    'temperature chart with model divergence band',
+    'allMeteo in dark theme: rainy night landscape with the current conditions, how much ' +
+    'the models agree, and a 48-hour chart with the range between sources',
   caption: ['allmeteo · dark theme', 'PWA · offline-ready'],
   links: [
     { label: 'open the live app ↗', href: 'https://omar76901.github.io/all-meteo/', primary: true },
