@@ -72,7 +72,7 @@ export const allMeteo = {
   links: [
     { label: 'open the live app ↗', href: 'https://omar76901.github.io/all-meteo/', primary: true },
     { label: 'source ↗', href: 'https://github.com/Omar76901/all-meteo' },
-    { label: 'how the consensus works ↗', href: 'https://github.com/Omar76901/all-meteo/blob/main/docs/consensus.md' },
+    { label: 'how the consensus works ↗', href: 'https://github.com/Omar76901/all-meteo/blob/master/docs/consensus.md' },
   ] as LinkBtn[],
 }
 
